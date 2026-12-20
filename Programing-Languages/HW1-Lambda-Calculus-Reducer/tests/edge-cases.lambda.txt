@@ -1,0 +1,7 @@
+(\x.\y.x y)
+(\x.\y.(x \y.y) y)
+(\long1.\name.long1 name)
+(\x.a (\z.(z z) \z.(z z)))
+  (\x.x q)
+a)
+(\x.x r)

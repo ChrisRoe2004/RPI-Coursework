@@ -1,0 +1,10 @@
+y
+y
+\z.(z (y w))
+(y w)
+(y y)
+x
+(y z)
+(y w)
+\x.x
+y
