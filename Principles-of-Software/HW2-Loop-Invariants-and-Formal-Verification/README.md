@@ -1,48 +1,52 @@
 # Loop Invariants and Formal Verification
 
-A collection of Dafny implementations from CSCI 2600 (Principles of Software) at Rensselaer Polytechnic Institute. The project explores proving the correctness and termination of iterative algorithms using formal specifications.
+**Course:** CSCI 2600 – Principles of Software  
+**Institution:** Rensselaer Polytechnic Institute  
+**Semester:** Spring 2024  
+**Language:** Dafny
 
-## Algorithms
+## Overview
 
-| File | Algorithm |
-| --- | --- |
-| `problem1.dfy` | Sum of the first n natural numbers |
-| `problem2.dfy` | Integer square root using successive odd-number subtraction; returns -1 for negative inputs |
-| `problem3.dfy` | Differences between adjacent array elements |
-| `problem4.dfy` | In-place red/blue partition (simplified Dutch National Flag problem) |
-| `demo.dfy` | Example calls and output |
+A collection of formally verified iterative algorithms that use
+mathematical specifications and loop invariants to establish
+functional correctness and termination.
 
-## Verification
+## Features
 
-Requires [Dafny](https://github.com/dafny-lang/dafny/releases) (tested with 4.11.0).
+- Summation of the first n natural numbers
+- Integer square root calculation
+- Adjacent array difference calculation
+- In-place red and blue array partitioning
+- Formal verification of algorithm correctness
+- Executable demonstration of algorithm results
 
-From the project directory:
+## Program Structure
 
-```sh
-dafny verify problem1.dfy problem2.dfy problem3.dfy problem4.dfy demo.dfy
-```
+- `problem1.dfy` – Natural number summation.
+- `problem2.dfy` – Integer square root.
+- `problem3.dfy` – Adjacent array differences.
+- `problem4.dfy` – In-place color partitioning.
+- `demo.dfy` – Demonstration of the algorithms.
 
-## Running the demonstration
+## Concepts Demonstrated
 
-With Python 3 installed, run:
-
-```sh
-dafny run --target:py demo.dfy
-```
-
-Example output:
-
-```text
-Sum of 1 through 10: 55
-Integer square root of 20: 4
-Integer square root of -10: -1
-Adjacent differences: [2, 3, 4, 5]
-Partitioned colors: rrrbb (boundary: 3)
-```
-
-## Concepts
-
+- Formal verification
 - Preconditions and postconditions
-- Loop invariants and termination measures
+- Loop invariants
+- Termination measures
 - Quantified array specifications
-- Multiset preservation during in-place partitioning
+- Multiset preservation
+- In-place array manipulation
+
+## Compilation
+
+Requires Dafny and Python 3 for the demonstration.
+
+    dafny verify problem1.dfy problem2.dfy problem3.dfy problem4.dfy demo.dfy
+
+## Usage
+
+    dafny run --target:py demo.dfy
+
+The demonstration prints summation, integer square root,
+array difference, and partitioning results.
