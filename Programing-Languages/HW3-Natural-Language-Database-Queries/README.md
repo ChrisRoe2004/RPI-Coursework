@@ -1,71 +1,82 @@
 # Natural Language Database Queries
 
-A Prolog program developed for Programming Languages at Rensselaer Polytechnic Institute. It interprets a restricted English-like query language using a definite clause grammar (DCG), then evaluates selection, projection, and filtering against a small database of Prolog facts.
+**Course:** CSCI 4430 – Programming Languages  
+**Institution:** Rensselaer Polytechnic Institute  
+**Semester:** Fall 2024  
+**Language:** Prolog
 
-## Authors
+## Overview
 
-Chris Roe and Tristan Wilson.
+A logic programming project that parses restricted
+English-like database queries and evaluates table
+selection, projection, and filtering against a database
+of Prolog facts.
 
-Special thanks to Kiron Das for helping troubleshoot the regular-expression predicate in the original project.
+Developed by Chris Roe and Tristan Wilson. Special
+thanks to Kiron Das for assistance troubleshooting
+the regular-expression predicate.
 
-## Requirements
+## Features
 
-- SWI-Prolog (tested with version 9.2.9)
+- Natural-language query parsing
+- Structured query representation
+- Selection of all or specified table columns
+- Filtering by equality and numerical comparisons
+- Compound AND and OR conditions
+- Numeric, date, and text comparisons
+- Formatted result tables
+- Separate parsing and evaluation modes
 
-The program uses the standard SWI-Prolog PCRE, readutil, lists, and apply libraries.
+## Program Structure
 
-## Running the program
+- `main.pl` – Query grammar and evaluation logic.
+- `helper.pl` – Tokenization, date parsing, and table formatting.
+- `facts.pl` – Course-provided example database.
+- `example.txt` – Original sample queries.
+- `tests/` – Reference outputs and smoke tests.
 
-Open a terminal in the project folder. There are two modes.
+## Concepts Demonstrated
 
-Print the parsed query structures:
+- Logic programming
+- Definite clause grammars
+- Pattern matching
+- Unification
+- Recursive parsing
+- Relational data representation
+- Selection and projection
+- Boolean condition evaluation
 
-```bash
-swipl -q -s main.pl -g main -t halt -- example.txt part1
-```
+## Compilation
 
-Evaluate the queries and print the resulting tables:
+Requires SWI-Prolog. No separate compilation step
+is needed because SWI-Prolog loads the source
+files directly.
 
-```bash
-swipl -q -s main.pl -g main -t halt -- example.txt part2
-```
+## Usage
 
-To run your own queries, edit `example.txt` or create another text file with one query per line and use that filename in the command.
+To parse queries into structured Prolog lists:
 
-## Examples
+    swipl -q -s main.pl -g main -t halt -- example.txt part1
 
-```text
-Get all from employee.
-Get ProductName and Price from product where Price is greater than 25.
-Get CustomerID from customer where Country equals UK.
-Get OrderID from order where either OrderDate is greater than 11-22-1996 or ShipperID equals 2.
-```
+To evaluate queries and print the resulting tables:
 
-The database contains customers, employees, orders, and products. Table and column names are case-sensitive. Dates follow the month-day-year format.
+    swipl -q -s main.pl -g main -t halt -- example.txt part2
 
-## Supported scope
+Example queries:
 
-- Parse restricted natural-language queries into structured Prolog lists.
-- Select all columns or individually named columns from one or more tables.
-- Filter with equality, less-than, and greater-than comparisons.
-- Combine conditions with AND and OR.
-- Compare numeric, date, and text values.
-- Display resulting tables in the order of the database facts.
+    Get all from employee.
+    Get ProductName and Price from product where Price is greater than 25.
+    Get CustomerID from customer where Country equals UK.
+    Get OrderID from order where either OrderDate is greater than 11-22-1996 or ShipperID equals 2.
 
-The grammar recognizes join and value-matching commands, but their evaluation returns empty tables, consistent with the supplied reference output. This is not a general SQL engine.
+The example database contains customers, employees,
+orders, and products. Table and column names are
+case-sensitive.
 
-## Tests
+The grammar recognizes join and value-matching
+commands, but their evaluation returns empty tables,
+consistent with the supplied reference output.
 
-```bash
-swipl -q -s tests/smoke_tests.pl -g run_smoke_tests -t halt
-```
+To run the smoke tests:
 
-The smoke tests compare both CLI modes and the internal filtered-table representation with the original expected outputs. Additional checks cover empty filtering results, nested logical conditions, decimals, text equality, date validation, and rejection of trailing tokens.
-
-## Files
-
-- `main.pl`: query grammar and evaluation
-- `helper.pl`: tokenization, date parsing, and table formatting
-- `facts.pl`: provided example database
-- `example.txt`: original sample queries
-- `tests/`: reference outputs and smoke tests
+    swipl -q -s tests/smoke_tests.pl -g run_smoke_tests -t halt
