@@ -7,41 +7,74 @@
 
 ## Overview
 
-A graph-based software project developed across Homeworks 4–8. It implements a generic directed graph, explores relationships between professors and LEGO parts, and applies shortest-path algorithms to an interactive navigation map of the RPI campus.
+A graph-based software project developed across Homeworks
+4–8. The project implements a generic directed graph,
+analyzes relationships between professors and LEGO parts,
+and applies shortest-path algorithms to campus navigation
+at Rensselaer Polytechnic Institute.
+
+## Features
+
+- Generic directed graphs with labeled and weighted edges
+- Professor connections based on shared courses
+- Breadth-first search for professor paths
+- Weighted paths between LEGO parts
+- Dijkstra's shortest-path algorithm
+- Campus building lookup and walking directions
+- Interactive JavaFX campus map with route visualization
+- Map zoom, panning, and reset controls
+- Unit testing and shortest-path validation
+
+## Program Structure
+
+- `src/main/java/hw4/` – Generic graph, edge, and graph wrapper classes.
+- `src/main/java/hw5/` – Professor data parsing and pathfinding.
+- `src/main/java/hw6/` – LEGO data parsing and weighted pathfinding.
+- `src/main/java/hw7/` – Campus data parsing, routing, and command-line interface.
+- `src/main/java/hw8/RPICampusPathsMain.java` – JavaFX navigation interface.
+- `src/test/java/` – Graph, pathfinding, and campus routing tests.
+- `data/` – Course-provided datasets and campus map.
+- `pom.xml` – Maven build and dependency configuration.
+
+The original campus navigator includes acknowledgments
+to Chris Roe and Kuzmin.
 
 ## Concepts Demonstrated
 
-- Generic abstract data types and directed graphs
-- Breadth-first search and Dijkstra's shortest-path algorithm
-- Weighted edges and CSV data processing
-- Model-view-controller architecture and JavaFX
-- Unit testing and route validation with JUnit
+- Generic abstract data types
+- Directed and weighted graphs
+- Breadth-first search
+- Dijkstra's shortest-path algorithm
+- Priority queues
+- Graph traversal
+- CSV data parsing
+- Graphical user interfaces
+- Event-driven programming
+- Unit and regression testing
 
-## Running the Application
+## Compilation
 
-Requires JDK 21 and Maven.
+Requires Java 21 and Apache Maven.
 
-From this directory, launch the interactive campus map:
+    mvn compile
 
-```sh
-mvn javafx:run
-```
+## Usage
 
-Select a starting building and destination by clicking their markers. The shortest path is displayed on the map, with zoom, panning, and reset controls.
+To launch the interactive campus map:
 
-To run the command-line campus navigator:
+    mvn javafx:run
 
-```sh
-mvn compile
-java -cp target/classes hw7.CampusPaths
-```
+Select a starting building and destination by clicking
+their markers. The application displays the calculated
+route.
 
-Enter `m` to view the available commands.
+To launch the command-line campus navigator:
 
-## Testing
+    java -cp target/classes hw7.CampusPaths
 
-```sh
-mvn test
-```
+Enter `b` to list buildings, `r` to calculate a route,
+`m` to view the command menu, or `q` to quit.
 
-Tests cover graph operations, professor connections, weighted LEGO paths, campus directions, and shortest-distance validation.
+To run the automated tests:
+
+    mvn test
