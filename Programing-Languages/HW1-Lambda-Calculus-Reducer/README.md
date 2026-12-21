@@ -1,52 +1,69 @@
 # Lambda Calculus Reducer
 
-A Haskell command-line program that parses and reduces lambda calculus expressions, developed for a Programming Languages course at Rensselaer Polytechnic Institute.
+**Course:** CSCI 4430 – Programming Languages  
+**Institution:** Rensselaer Polytechnic Institute  
+**Semester:** Fall 2024  
+**Language:** Haskell
 
-**Authors:** Tristan Wilson and Christopher Roe
+## Overview
+
+A functional programming project that parses and reduces
+untyped lambda calculus expressions using symbolic
+substitution and evaluation rules.
+
+Developed by Tristan Wilson and Christopher Roe.
 
 ## Features
 
-- Beta reduction using leftmost-outermost order
-- Capture-avoiding substitution and alpha renaming
+- Parsing lambda abstractions and function applications
+- Leftmost-outermost beta reduction
+- Capture-avoiding substitution
+- Alpha renaming
 - Eta conversion
-- Parsing nested applications and abstractions
-- Line-by-line input, output, and parse-error reporting
+- Line-by-line expression evaluation
+- Parse-error reporting
+- File-based input and output
 
-## Build
+## Program Structure
 
-Requires GHC and the `parsec` package.
+- `main.hs` – Lambda calculus reduction and substitution logic.
+- `PA1Helper.hs` – Course-provided parsing and file-handling helper.
+- `input.lambda.txt` – Original sample expressions.
+- `expected.lambda.txt` – Expected reduction results.
+- `tests/` – Additional reduction and edge-case examples.
 
-```sh
-ghc -package parsec main.hs -o lambdaReducer
-```
+## Concepts Demonstrated
 
-## Run
+- Functional programming
+- Lambda calculus
+- Recursion
+- Pattern matching
+- Symbolic computation
+- Capture-avoiding substitution
+- Expression parsing
+- Normal-order reduction
 
-```sh
-./lambdaReducer input.lambda.txt output.lambda.txt
-```
+## Compilation
 
-On Windows, use `.\lambdaReducer.exe` instead of `./lambdaReducer`.
+Requires GHC and the Parsec package.
 
-Enter one expression per line. A lambda abstraction has the form `\x.E`; parenthesize applications within its body, as in `\x.(f x)`. For example:
+    ghc -package parsec main.hs -o lambdaReducer
 
-| Input | Reduced expression |
-| --- | --- |
-| `(\x.x y)` | `y` |
-| `\x.(f x)` | `f` |
-| `(\x.\y.x y)` | `\z.y` |
+## Usage
 
-## Tests
+    ./lambdaReducer input.lambda.txt output.lambda.txt
 
-The original 10 expressions are in `input.lambda.txt`, with their expected results in `expected.lambda.txt`. Additional cases are in `tests/`.
+On Windows, use `.\lambdaReducer.exe` instead of
+`./lambdaReducer`.
 
-```sh
-./lambdaReducer input.lambda.txt output.lambda.txt
-diff expected.lambda.txt output.lambda.txt
-./lambdaReducer tests/edge-cases.lambda.txt tests/actual.txt
-diff tests/edge-cases.expected.txt tests/actual.txt
-```
+The program reads one lambda expression per line and
+writes the corresponding reduced expressions to the
+output file.
 
-Not all untyped lambda calculus expressions have a normal form; requests to normalize such expressions may not terminate.
+To run the additional test cases:
 
-The course provided the original parsing and file-handling helper.
+    ./lambdaReducer tests/edge-cases.lambda.txt tests/actual.txt
+
+Compare the output files against their corresponding
+expected results. Expressions without a normal form
+may not terminate.
