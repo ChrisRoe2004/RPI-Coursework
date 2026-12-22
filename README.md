@@ -21,7 +21,7 @@ and multiple programming paradigms.
 | [Computer Science I](./Computer-Science-I) | Fall 2022 | Python |
 | [Data Structures](./Data-Structures) | Spring 2023 | C++ |
 | [Principles of Software](./Principles-of-Software) | Spring 2024 | Java, Dafny |
-| [Programming Languages](./Programing-Languages) | Fall 2024 | Haskell, Erlang, Prolog |
+| [Programming Languages](./Programming-Languages) | Fall 2024 | Haskell, Erlang, Prolog |
 | [Operating Systems](./Operating-Systems) | Spring 2025 | C |
 
 ## Concepts Demonstrated
